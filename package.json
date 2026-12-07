@@ -1,0 +1,39 @@
+{
+  "name": "archdag",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ArchDAG — Interactive Multi-Domain System Architecture & Live Simulation Studio",
+  "scripts": {
+    "dev": "next dev --turbopack",
+    "prebuild": "npm run validate:graph",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "validate:graph": "tsx scripts/validate-graph.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@xyflow/react": "^13.0.3",
+    "framer-motion": "^12.0.0",
+    "lucide-react": "^0.511.0",
+    "lz-string": "^1.5.0",
+    "next": "^16.5.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^3.24.4",
+    "zustand": "^5.1.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.52.0",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.3"
+  }
+}

@@ -1,0 +1,149 @@
+@import "tailwindcss";
+@import "@xyflow/react/style.css";
+
+@theme {
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", "Cascadia Code", ui-monospace, SFMono-Regular, Consolas, monospace;
+
+  --color-cream: #FAF6F0;
+  --color-cream-surface: #FFFDF9;
+  --color-cream-panel: #F4EDE3;
+  --color-cream-border: #E5DACB;
+  --color-ink: #1E1915;
+  --color-ink-muted: #665B50;
+
+  --color-track-swe: #3B82F6;
+  --color-track-network: #06B6D4;
+  --color-track-cloud: #8B5CF6;
+  --color-track-data: #F59E0B;
+  --color-track-security: #F43F5E;
+  --color-track-ai: #10B981;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: #FAF6F0;
+  color: #1E1915;
+  font-family: var(--font-sans);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Warm Architectural Studio Scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(235, 226, 213, 0.55);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(168, 152, 134, 0.5);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(138, 121, 102, 0.72);
+}
+
+/* React Flow v13 Bright Warm Drafting Paper Overrides */
+.react-flow {
+  background-color: #FBF8F3;
+}
+
+.react-flow__controls {
+  background: rgba(255, 253, 249, 0.94) !important;
+  backdrop-filter: blur(10px);
+  border: 1px solid #E2D7C7 !important;
+  border-radius: 12px !important;
+  overflow: hidden;
+  box-shadow: 0 6px 22px rgba(102, 82, 56, 0.1) !important;
+}
+
+.react-flow__controls-button {
+  background: transparent !important;
+  border-bottom: 1px solid #EDE5D9 !important;
+  color: #4A4036 !important;
+  fill: #4A4036 !important;
+}
+
+.react-flow__controls-button:hover {
+  background: #F4EDE3 !important;
+  color: #1E1915 !important;
+  fill: #1E1915 !important;
+}
+
+.react-flow__minimap {
+  background: rgba(255, 253, 249, 0.94) !important;
+  backdrop-filter: blur(10px);
+  border: 1px solid #E2D7C7 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 6px 22px rgba(102, 82, 56, 0.1) !important;
+}
+
+.react-flow__attribution {
+  display: none !important;
+}
+
+/* Simulation & Chaos Animations (Calibrated for Bright Warm Surfaces) */
+@keyframes sf-node-shake {
+  0%, 100% { transform: translateX(0); }
+  15% { transform: translateX(-5px) rotate(-0.8deg); }
+  30% { transform: translateX(5px) rotate(0.8deg); }
+  45% { transform: translateX(-3.5px) rotate(-0.5deg); }
+  60% { transform: translateX(3.5px) rotate(0.5deg); }
+  75% { transform: translateX(-1.5px); }
+}
+
+@keyframes sf-error-pulse {
+  0%, 100% {
+    filter: drop-shadow(0 0 8px rgba(225, 29, 72, 0.45)) drop-shadow(0 6px 16px rgba(225, 29, 72, 0.25));
+  }
+  50% {
+    filter: drop-shadow(0 0 18px rgba(225, 29, 72, 0.78)) drop-shadow(0 10px 24px rgba(225, 29, 72, 0.4));
+  }
+}
+
+@keyframes sf-active-pulse {
+  0%, 100% {
+    filter: drop-shadow(0 0 6px color-mix(in srgb, var(--sf-accent, #D97706) 45%, transparent)) drop-shadow(0 8px 18px rgba(92, 72, 46, 0.14));
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    filter: drop-shadow(0 0 16px color-mix(in srgb, var(--sf-accent, #D97706) 72%, transparent)) drop-shadow(0 12px 26px rgba(92, 72, 46, 0.2));
+    transform: translateY(-2px) scale(1.025);
+  }
+}
+
+@keyframes sf-packet-dash {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+.sf-node-broken {
+  animation: sf-node-shake 0.55s ease-in-out 1, sf-error-pulse 1.4s ease-in-out infinite;
+}
+
+.sf-node-active {
+  animation: sf-active-pulse 1.5s ease-in-out infinite;
+}
+
+.sf-edge-animated {
+  stroke-dasharray: 8 6;
+  animation: sf-packet-dash 0.65s linear infinite;
+}
+
+.sf-edge-broken {
+  stroke-dasharray: 5 5;
+  animation: sf-packet-dash 0.45s linear infinite;
+}
